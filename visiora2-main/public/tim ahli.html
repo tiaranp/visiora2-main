@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISIORA - Kurator Visi & Talenta Kelas Dunia</title>
+
+  <!-- Font & Icon -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="timahli.css" />
+  <link rel="stylesheet" href="back-navigation.css" />
+  <script src="back-navigation.js" defer></script>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <a href="beranda.html#beranda" class="logo">
+      <i class="fa-solid fa-gem logo-icon"></i>
+      <span>VISIORA</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="beranda.html#beranda">Beranda</a>
+      <a href="portofolio.html">Portofolio</a>
+      <a href="layanan.html#layanan">Layanan</a>
+      <a href="#tim-ahli">Tim Ahli</a>
+      <a href="tentang.html#tentang">Tentang</a>
+      <a href="beranda.html#kontak">Kontak</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="profile.html" class="avatar-btn" aria-label="Profil"><i class="fa-regular fa-user"></i></a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="beranda">
+      <div class="glow glow-purple"></div>
+      <div class="glow glow-teal"></div>
+
+      <div class="hero-left">
+        <span class="badge"><span class="dot"></span> KURATOR &amp; TIM AHLI KELAS DUNIA</span>
+        <h1>Kurator Visi &amp;<br /><span class="accent">Talenta Kelas Dunia</span></h1>
+        <p>
+          VISIORA handpicks elite senior designers, design directors, and creative technologists
+          for each client project based on deep specialization, aesthetic alignment, and
+          uncompromising execution standards.
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span>GLOBAL EXPERT POOL</span>
+            <i class="fa-regular fa-circle-check"></i>
+          </div>
+          <h2>45+ Elite Talenta</h2>
+          <p>Terkurasi dari studio desain global ternama.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DIREKTORI ================= -->
+    <section class="directory" id="tim-ahli">
+      <div class="directory-head">
+        <div class="directory-title">
+          <h3>Direktori Pakar &amp; Kurator</h3>
+          <p>Pilih spesialisasi yang sesuai dengan visi estetika dan kebutuhan teknis proyek Anda.</p>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Semua Ahli</button>
+          <button class="filter-btn" data-filter="design-directors">Design Directors</button>
+          <button class="filter-btn" data-filter="uiux">UI/UX Architects</button>
+          <button class="filter-btn" data-filter="brand">Brand Strategists</button>
+          <button class="filter-btn" data-filter="motion">3D &amp; Motion</button>
+        </div>
+      </div>
+
+      <div class="admin-bar" id="adminBar" hidden>
+        <span><i class="fa-solid fa-user-shield"></i> Mode Admin: kelola Tim Ahli</span>
+        <button type="button" class="btn btn-primary" id="addExpertBtn"><i class="fa-solid fa-plus"></i> Tambah Ahli</button>
+      </div>
+
+      <div class="cards" id="cards" aria-live="polite">
+        <p class="cards-status" id="cardsStatus">Memuat tim ahli...</p>
+      </div>
+    </section>
+
+    <!-- ================= MODAL EDIT AHLI (ADMIN) ================= -->
+    <div class="modal" id="expertModal" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <form class="modal-panel" id="expertForm" novalidate>
+        <h3 id="expertModalTitle">Tambah Ahli</h3>
+
+        <label>Nama <input name="name" required maxlength="120" /></label>
+        <label>Jabatan / Role <input name="role" required maxlength="120" placeholder="mis. DESIGN DIRECTOR" /></label>
+        <label>Deskripsi <textarea name="description" rows="3" required maxlength="500"></textarea></label>
+        <label>Keahlian (pisahkan dengan koma, maks 4) <input name="tags" required placeholder="Luxury Branding, Art Direction" /></label>
+
+        <fieldset>
+          <legend>Kategori filter</legend>
+          <label class="check"><input type="checkbox" name="categories" value="design-directors" /> Design Directors</label>
+          <label class="check"><input type="checkbox" name="categories" value="uiux" /> UI/UX Architects</label>
+          <label class="check"><input type="checkbox" name="categories" value="brand" /> Brand Strategists</label>
+          <label class="check"><input type="checkbox" name="categories" value="motion" /> 3D &amp; Motion</label>
+        </fieldset>
+
+        <div class="row">
+          <label>Pengalaman (tahun) <input type="number" name="experience_years" min="0" max="80" required /></label>
+          <label>Proyek selesai <input type="number" name="completed_projects" min="0" max="9999" required /></label>
+        </div>
+        <label>Kutipan <textarea name="quote" rows="2" required maxlength="300"></textarea></label>
+        <div class="row">
+          <label>Label rating <input name="rating_label" maxlength="40" placeholder="99% Rating" /></label>
+          <label>Urutan <input type="number" name="sort_order" min="0" max="65535" /></label>
+        </div>
+        <label>Halaman room chat (opsional) <input name="room_chat" placeholder="rcnama.html" pattern="rc[a-z]+\.html" /></label>
+        <label>Foto (JPG/PNG/WebP, maks 2 MB) <input type="file" name="image" accept="image/jpeg,image/png,image/webp" /></label>
+
+        <p class="form-error" id="expertFormError" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-dark" data-close>Batal</button>
+          <button type="submit" class="btn btn-primary" id="expertSaveBtn">Simpan</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ================= SISTEM MATCHING ================= -->
+    <section class="matching" id="layanan">
+      <span class="eyebrow">SISTEM MATCHING PROYEK</span>
+      <h3>Bagaimana Kami Membentuk Tim Anda</h3>
+      <p class="matching-desc">
+        Pendekatan kurasi personal yang memastikan kecocokan mutlak antara budaya brand dan keahlian spesifik talenta.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h4>Analisis Kebutuhan &amp; Kultur Brand</h4>
+          <p>Kami menganalisis target audiens, skala kompleksitas teknis, serta nilai estetika yang ingin dicapai oleh brand Anda secara mendalam.</p>
+          <a href="#kontak" class="step-link"><i class="fa-regular fa-chart-bar"></i> Audit &amp; Briefing</a>
+        </div>
+
+        <div class="step">
+          <span class="num">02</span>
+          <h4>Kurasi Kurator &amp; Pertemuan Discovery</h4>
+          <p>Direktur kreatif kami memilih talenta terbaik dari direktori untuk mengikuti sesi *discovery* awal, memastikan chemistry visi yang selaras.</p>
+          <a href="#kontak" class="step-link"><i class="fa-solid fa-users"></i> Discovery Session</a>
+        </div>
+
+        <div class="step">
+          <span class="num">03</span>
+          <h4>Penugasan Tim Eksklusif</h4>
+          <p>Tim khusus dibentuk, dilengkapi dengan roadmap eksekusi terstruktur dan akses langsung ke dashboard manajemen proyek VISIORA.</p>
+          <a href="#kontak" class="step-link"><i class="fa-solid fa-rocket"></i> Kick-off &amp; Eksekusi</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" id="kontak">
+      <div class="cta-box">
+        <span class="eyebrow">MULAI KOLABORASI EKSKLUSIF</span>
+        <h3>Wujudkan Visi Brand Anda Bersama Tim Pilihan</h3>
+        <p>Jadwalkan konsultasi privat dengan kepala kurator kami untuk merancang susunan tim ahli yang paling ideal bagi proyek Anda.</p>
+        <div class="cta-buttons">
+
+          <a href="jadwal.html" class="btn btn-primary cta-btn"><i class="fa-regular fa-calendar"></i> <span>Jadwalkan<br />Konsultasi</span></a>
+          <a href="#portofolio" class="btn btn-dark cta-btn"><span>Lihat Portofolio<br />Lengkap</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" id="tentang">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h5>VISIORA</h5>
+        <p>Elite creative design agency operating at the intersection of digital innovation and high-end aesthetic execution.</p>
+      </div>
+
+      <div class="footer-col">
+        <h6>Navigation</h6>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#portofolio">Portofolio</a></li>
+          <li><a href="#layanan">Layanan</a></li>
+          <li><a href="#tim-ahli">Tim Ahli</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h6>Socials</h6>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Twitter / X</a></li>
+          <li><a href="#">Behance</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h6>Newsletter</h6>
+        <p class="news-text">Subscribe to our periodic design insights.</p>
+        <form class="newsletter" id="newsletterForm">
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit" class="btn-join">Join</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="timahli.js"></script>
+</body>
+</html>
